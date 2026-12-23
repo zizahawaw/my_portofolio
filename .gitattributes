@@ -1,4 +1,0 @@
-*.ts linguist-detectable=true
-*.tsx linguist-detectable=true
-*.css linguist-detectable=true
-*.mjs linguist-detectable=false
