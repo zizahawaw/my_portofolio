@@ -11,8 +11,8 @@ export default function Page() {
       <Navbar />
       <main className="min-h-screen bg-background">
         <HeroSection />
-        <AboutSection />
         <ProjectsSection />
+        <AboutSection />
         <ContactSection />
       </main>
     </LanguageProvider>
