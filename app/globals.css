@@ -75,8 +75,9 @@
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-sans), 'Geist', 'Geist Fallback';
+  --font-mono: var(--font-mono), 'Geist Mono', 'Geist Mono Fallback';
+  --font-display: var(--font-display), 'Barlow Condensed', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -156,11 +157,52 @@
   }
 }
 
+.font-display {
+  font-family: var(--font-display), 'Barlow Condensed', sans-serif;
+  letter-spacing: -0.02em;
+}
+
 .bg-grid-pattern {
   background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(46, 242, 224, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@keyframes draw-circuit {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes trace-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 6px rgba(46, 242, 224, 0.45));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 14px rgba(46, 242, 224, 0.85));
+  }
+}
+
+@keyframes pixel-float {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
 }
 
 @keyframes draw-path {
@@ -170,6 +212,19 @@
   to {
     stroke-dashoffset: 0;
   }
+}
+
+.animate-draw-circuit {
+  stroke-dasharray: 1200;
+  animation: draw-circuit 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-trace-pulse {
+  animation: trace-pulse 2.8s ease-in-out infinite;
+}
+
+.animate-pixel-float {
+  animation: pixel-float 3.2s ease-in-out infinite;
 }
 
 .animate-draw-path {
@@ -193,7 +248,10 @@
   .animate-float-slow,
   .animate-float-reverse,
   .animate-fade-in-up,
-  .animate-draw-path {
+  .animate-draw-path,
+  .animate-draw-circuit,
+  .animate-trace-pulse,
+  .animate-pixel-float {
     animation: none;
   }
 }

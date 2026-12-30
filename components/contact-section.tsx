@@ -1,26 +1,38 @@
 'use client'
 
 import React from 'react'
-import { ArrowUpRight, Github, Mail, Phone } from 'lucide-react'
 import { useLanguage } from './language-provider'
-import Reveal from './reveal'
 
 const copy = {
   en: {
-    eyebrow: '03 / CONTACT',
-    headingLine1: 'FROM THE',
-    headingLine2: 'STUDIO.',
-    subtitle:
-      'Open to Software Development, Frontend Engineering, UI/UX Design collaborations, and speaking opportunities.',
-    backToTop: 'BACK TO TOP',
+    subtitle: 'PORTFOLIO SYSTEM',
+    tagline1: 'KEEP BUILDING',
+    tagline2: 'FORWARD.',
+    links: [
+      { label: 'PROJECTS', href: '#projects', external: false },
+      { label: 'TECH STACK', href: '#tech-stack', external: false },
+      { label: 'ABOUT', href: '#about', external: false },
+      { label: 'GITHUB', href: 'https://github.com/zizahawaw', external: true },
+      { label: 'EMAIL', href: 'mailto:241111071@student.unu-jogja.ac.id', external: false },
+      { label: 'WHATSAPP', href: 'https://wa.me/6283185947881', external: true },
+    ],
+    backToTop: 'BACK TO TOP ↑',
+    role: 'OPEN FOR INTERNSHIP · YOGYAKARTA, ID',
   },
   id: {
-    eyebrow: '03 / KONTAK',
-    headingLine1: 'MARI',
-    headingLine2: 'TERHUBUNG.',
-    subtitle:
-      'Terbuka untuk kolaborasi Software Development, Frontend Engineering, Desain UI/UX, serta kesempatan menjadi pembicara.',
-    backToTop: 'KEMBALI KE ATAS',
+    subtitle: 'SISTEM PORTOFOLIO',
+    tagline1: 'TERUS BERKARYA',
+    tagline2: 'MAJU.',
+    links: [
+      { label: 'PROYEK', href: '#projects', external: false },
+      { label: 'TECH STACK', href: '#tech-stack', external: false },
+      { label: 'PROFIL', href: '#about', external: false },
+      { label: 'GITHUB', href: 'https://github.com/zizahawaw', external: true },
+      { label: 'EMAIL', href: 'mailto:241111071@student.unu-jogja.ac.id', external: false },
+      { label: 'WHATSAPP', href: 'https://wa.me/6283185947881', external: true },
+    ],
+    backToTop: 'KEMBALI KE ATAS ↑',
+    role: 'TERBUKA UNTUK MAGANG · YOGYAKARTA, ID',
   },
 } as const
 
@@ -29,85 +41,99 @@ export default function ContactSection() {
   const t = copy[lang]
 
   return (
-    <footer id="contact" className="w-full bg-[#f3f4f6] text-[#090d16] border-t border-black/10 pt-20 pb-12 lg:pt-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left: Giant Editorial Closing (Video Frame 00:10) */}
-          <Reveal variant="left" className="lg:col-span-6 space-y-5">
-            <p className="text-[11px] font-mono font-semibold tracking-[0.22em] text-cyan-700 uppercase">
-              {t.eyebrow}
+    <footer id="contact" className="w-full bg-[#050709] text-white p-4 sm:p-6 lg:p-8">
+      {/* Neon Cyan-Framed Finale (t=12.5s exact aesthetic) */}
+      <div className="relative max-w-[1440px] mx-auto border-2 border-[#2ef2e0] shadow-[0_0_32px_rgba(46,242,224,0.14),inset_0_0_32px_rgba(46,242,224,0.06)] bg-[#050709] overflow-hidden min-h-[540px] sm:min-h-[600px] flex flex-col justify-between">
+        {/* Subtle dark grid inside frame */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-45"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(46,242,224,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(46,242,224,0.04) 1px, transparent 1px)',
+            backgroundSize: '56px 56px',
+          }}
+        />
+
+        {/* Top Bar inside frame */}
+        <div className="relative z-20 flex items-start justify-between gap-6 p-6 sm:p-8 lg:p-10">
+          <div className="leading-none">
+            <p className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight">
+              ZIZA<span className="text-[#2ef2e0]">01</span>
             </p>
-            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tighter leading-[0.88] uppercase text-[#090d16]">
-              <span className="block">{t.headingLine1}</span>
-              <span className="block text-cyan-600">{t.headingLine2}</span>
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base max-w-md leading-relaxed">
+            <p className="text-[9px] font-mono tracking-[0.26em] text-slate-400 uppercase mt-1">
               {t.subtitle}
             </p>
-          </Reveal>
+          </div>
 
-          {/* Right: Portrait + Real CV Contact Links */}
-          <Reveal variant="right" delay={100} className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
-            <div className="sm:col-span-5 rounded-2xl overflow-hidden border border-black/10 bg-slate-200 min-h-[220px] relative">
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-black uppercase leading-[0.86] text-[#2ef2e0] text-right">
+            <span className="block">{t.tagline1}</span>
+            <span className="block">{t.tagline2}</span>
+          </h2>
+        </div>
+
+        {/* Center Main Composition */}
+        <div className="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 items-end px-6 sm:px-8 lg:px-10 gap-8">
+          {/* Left: Stacked Giant Condensed Interactive Links */}
+          <nav className="lg:col-span-4 pb-8 lg:pb-12 flex flex-col items-start gap-1">
+            {t.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-black uppercase leading-[0.94] text-white hover:text-[#2ef2e0] transition-all duration-300 hover:translate-x-2"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Center: Dramatic Monochrome-to-Color Cutout anchored to bottom edge */}
+          <div className="lg:col-span-5 flex justify-center items-end order-3 lg:order-2">
+            <div className="relative w-60 h-72 sm:w-72 sm:h-88 lg:w-[23rem] lg:h-[26rem] group">
               <img
-                src="/ziza bebas.jpeg"
+                src="/ziza-cutout-1.png"
                 alt="Nur Ngazizah Al Ma'muri"
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                className="w-full h-full object-contain object-bottom grayscale contrast-125 group-hover:grayscale-0 group-hover:contrast-105 transition-all duration-700 drop-shadow-[0_0_30px_rgba(46,242,224,0.12)]"
               />
             </div>
+          </div>
 
-            <div className="sm:col-span-7 flex flex-col justify-between gap-3">
+          {/* Right: Direct CV Contact Metadata */}
+          <div className="lg:col-span-3 pb-4 lg:pb-12 space-y-3 text-left lg:text-right order-2 lg:order-3">
+            <p className="text-[10px] font-mono tracking-[0.2em] text-[#2ef2e0] uppercase">
+              {t.role}
+            </p>
+            <div className="space-y-1 text-xs font-mono text-slate-300">
               <a
                 href="mailto:241111071@student.unu-jogja.ac.id"
-                className="group flex items-center justify-between p-4 rounded-xl bg-[#090d16] text-white hover:bg-slate-900 transition-colors"
+                className="block hover:text-[#2ef2e0] transition-colors break-all"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
-                  <div className="truncate">
-                    <p className="text-[10px] font-mono uppercase text-slate-400">EMAIL</p>
-                    <p className="text-xs font-medium truncate">241111071@student.unu-jogja.ac.id</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-cyan-400 shrink-0" />
+                241111071@student.unu-jogja.ac.id
               </a>
-
               <a
                 href="tel:+6283185947881"
-                className="group flex items-center justify-between p-4 rounded-xl bg-white border border-black/10 hover:border-black transition-colors"
+                className="block hover:text-[#2ef2e0] transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-cyan-600 shrink-0" />
-                  <div>
-                    <p className="text-[10px] font-mono uppercase text-slate-500">PHONE</p>
-                    <p className="text-xs font-semibold text-[#090d16]">(+62) 831-8594-7881</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-black shrink-0" />
+                (+62) 831-8594-7881
               </a>
-
               <a
                 href="https://github.com/zizahawaw"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between p-4 rounded-xl bg-white border border-black/10 hover:border-black transition-colors"
+                className="block hover:text-[#2ef2e0] transition-colors"
               >
-                <div className="flex items-center gap-3">
-                  <Github className="w-4 h-4 text-cyan-600 shrink-0" />
-                  <div>
-                    <p className="text-[10px] font-mono uppercase text-slate-500">GITHUB</p>
-                    <p className="text-xs font-semibold text-[#090d16]">github.com/zizahawaw</p>
-                  </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-black shrink-0" />
+                github.com/zizahawaw
               </a>
             </div>
-          </Reveal>
+          </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-500 uppercase tracking-wider">
+        {/* Bottom Legal Bar */}
+        <div className="relative z-20 border-t border-white/10 px-6 sm:px-8 lg:px-10 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] font-mono tracking-[0.18em] text-slate-400 uppercase bg-[#050709]/80">
           <p>© {new Date().getFullYear()} NUR NGAZIZAH AL MA&apos;MURI</p>
-          <a href="#" className="hover:text-black transition-colors">
-            {t.backToTop} ↑
+          <a href="#" className="hover:text-[#2ef2e0] transition-colors">
+            {t.backToTop}
           </a>
         </div>
       </div>

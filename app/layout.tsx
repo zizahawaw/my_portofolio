@@ -1,15 +1,20 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Barlow_Condensed, Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const _geist = Geist({ subsets: ['latin'], variable: '--font-sans' })
+const _geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' })
+const _barlow = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['700', '800', '900'],
+  variable: '--font-display',
+})
 
 export const metadata: Metadata = {
-  title: "Nur Ngazizah Al Ma'muri — Frontend Developer & UI/UX Designer",
+  title: "Nur Ngazizah Al Ma'muri — Fullstack Developer & UI/UX Designer",
   description:
-    'Personal portfolio of Nur Ngazizah Al Ma\'muri (Ziza) — Informatics student specializing in Frontend Development and UI/UX Design.',
+    "Internship portfolio of Nur Ngazizah Al Ma'muri (Ziza) — Informatics student specializing in Fullstack Development and UI/UX Design.",
 }
 
 export default function RootLayout({
@@ -18,8 +23,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
-      <body className="font-sans antialiased">
+    <html
+      lang="en"
+      className={`${_geist.variable} ${_geistMono.variable} ${_barlow.variable} bg-[#050709]`}
+    >
+      <body className="font-sans antialiased overflow-x-hidden">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
