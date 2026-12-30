@@ -7,26 +7,9 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Portfolio 2025 | Creative Professional',
-  description: 'Welcome to my portfolio 2025. Discover my design, content creation, and creative projects.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  title: "Nur Ngazizah Al Ma'muri — Frontend Developer & UI/UX Designer",
+  description:
+    'Personal portfolio of Nur Ngazizah Al Ma\'muri (Ziza) — Informatics student specializing in Frontend Development and UI/UX Design.',
 }
 
 export default function RootLayout({

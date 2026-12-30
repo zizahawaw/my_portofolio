@@ -2,15 +2,40 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { useLanguage } from './language-provider'
+
+const copy = {
+  en: {
+    label: 'INFORMATICS STUDENT · YOGYAKARTA, INDONESIA',
+    greeting: "Hello, I'm",
+    title: 'Frontend Developer & UI/UX Designer',
+    description:
+      'I turn ideas into intuitive interfaces and meaningful digital experiences through code and design.',
+    explore: 'EXPLORE',
+    aboutMe: 'ABOUT ME',
+  },
+  id: {
+    label: 'MAHASISWA INFORMATIKA · YOGYAKARTA, INDONESIA',
+    greeting: 'Halo, Saya',
+    title: 'Frontend Developer & UI/UX Designer',
+    description:
+      'Saya mengubah ide menjadi antarmuka yang intuitif dan pengalaman digital yang bermakna melalui kode dan desain.',
+    explore: 'JELAJAHI',
+    aboutMe: 'TENTANG SAYA',
+  },
+} as const
 
 export default function HeroSection() {
   const [scrolled, setScrolled] = useState(false)
+  const { lang } = useLanguage()
+  const t = copy[lang]
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50)
     }
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -29,24 +54,24 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="relative w-full min-h-[100svh] bg-background overflow-hidden flex items-center justify-center py-16 sm:py-20 lg:py-0">
-      {/* Background gradient decoration */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/10 pointer-events-none" />
-      <div className="absolute top-1/4 -left-24 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-24 w-72 h-72 bg-secondary/20 rounded-full blur-3xl pointer-events-none" />
+    <section className="relative w-full min-h-[100svh] bg-background overflow-hidden flex items-center justify-center pt-24 pb-16 lg:py-0">
+      {/* Architectural Grid + Radial Ambient Glow */}
+      <div className="absolute inset-0 bg-grid-pattern [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)] pointer-events-none" />
+      <div className="absolute -top-32 left-1/4 w-[28rem] h-[28rem] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-32 right-1/4 w-[26rem] h-[26rem] bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Profile Image & Accent */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left: Modern Editorial Portrait */}
           <div className="lg:col-span-5 flex justify-center lg:justify-start animate-fade-in-up">
-            <div className="relative w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
-              {/* Outer circular accent */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/25 via-secondary/40 to-accent/30 rounded-full transition-transform duration-700 hover:scale-[1.02]" />
-              <div className="absolute inset-3 border border-primary/30 rounded-full pointer-events-none" />
+            <div className="relative w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[22rem] lg:h-[22rem]">
+              {/* Orbital hairline rings */}
+              <div className="absolute -inset-3 rounded-full border border-primary/20 pointer-events-none" />
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/20 via-transparent to-accent/20 pointer-events-none" />
 
-              {/* Profile image container */}
-              <div className="absolute inset-5 sm:inset-7 lg:inset-8 bg-gradient-to-br from-slate-700 to-slate-900 rounded-full flex items-center justify-center overflow-hidden border-2 border-primary/40 shadow-[0_0_40px_rgba(0,217,255,0.14)]">
-                <div className="relative w-full h-full bg-gradient-to-br from-slate-600 via-slate-700 to-slate-900 flex items-center justify-center">
+              {/* Portrait */}
+              <div className="relative w-full h-full rounded-full p-2 bg-gradient-to-b from-primary/30 via-border to-transparent">
+                <div className="relative w-full h-full rounded-full overflow-hidden bg-card border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
                   <Image
                     src="/ziza jas hitam.jpg"
                     alt="Nur Ngazizah Al Ma'muri"
@@ -57,71 +82,75 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              {/* Decorative geometric elements */}
-              <div className="animate-float-slow absolute -top-3 -right-3 sm:-top-5 sm:-right-5 w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 bg-primary/20 border border-primary/30 rounded-lg pointer-events-none" />
-              <div className="animate-float-reverse absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 w-20 h-20 sm:w-28 sm:h-28 lg:w-32 lg:h-32 bg-secondary/30 border border-primary/20 rounded-lg pointer-events-none" />
+              {/* Minimal Geometric Accents */}
+              <div className="animate-float-slow absolute -top-2 -right-2 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-card/80 backdrop-blur-md border border-primary/30 shadow-lg pointer-events-none flex items-center justify-center">
+                <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
+              </div>
+              <div className="animate-float-reverse absolute -bottom-2 -left-2 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-primary/10 backdrop-blur-sm border border-primary/20 pointer-events-none" />
             </div>
           </div>
 
-          {/* Right: Content */}
+          {/* Right: Editorial Content */}
           <div
-            className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left animate-fade-in-up"
-            style={{ animationDelay: '120ms' }}
+            className="lg:col-span-7 space-y-6 text-center lg:text-left animate-fade-in-up"
+            style={{ animationDelay: '100ms' }}
           >
-            {/* Additional Label */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30">
+            {/* Status Pill */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-card/80 backdrop-blur-md border border-border">
               <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-              <span className="text-primary text-[11px] sm:text-xs md:text-sm font-mono font-medium tracking-wider uppercase">
-                INFORMATICS STUDENT · YOGYAKARTA, INDONESIA
+              <span className="text-primary text-[11px] sm:text-xs font-mono font-medium tracking-wider uppercase">
+                {t.label}
               </span>
             </div>
 
-            {/* Main Heading & Professional Title */}
-            <div className="space-y-2.5 sm:space-y-3">
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight leading-tight">
-                Hello, I&apos;m <span className="text-primary">Ziza.</span>
+            {/* Headings */}
+            <div className="space-y-3">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground tracking-tight leading-[1.1]">
+                {t.greeting}{' '}
+                <span className="bg-gradient-to-r from-primary to-cyan-200 bg-clip-text text-transparent">
+                  Ziza.
+                </span>
               </h1>
-              <h2 className="text-lg sm:text-2xl md:text-3xl font-semibold text-foreground/90">
-                Frontend Developer &amp; UI/UX Designer
+              <h2 className="text-lg sm:text-2xl md:text-[1.65rem] font-medium text-foreground/85 tracking-tight">
+                {t.title}
               </h2>
             </div>
 
             {/* Description */}
-            <p className="text-foreground/70 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              I turn ideas into intuitive interfaces and meaningful digital experiences through code and design.
+            <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              {t.description}
             </p>
 
-            {/* Navigation buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start pt-2">
+            {/* CTAs */}
+            <div className="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start pt-2">
               <button
                 type="button"
                 onClick={handleExplore}
-                className="px-8 py-3 sm:py-3.5 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-[1.02] shadow-[0_0_20px_rgba(0,217,255,0.25)] cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-primary text-primary-foreground font-semibold text-sm tracking-wide rounded-xl hover:bg-primary/90 transition-all duration-300 hover:-translate-y-0.5 shadow-[0_8px_28px_rgba(34,211,238,0.22)] cursor-pointer"
               >
-                EXPLORE
+                {t.explore}
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
               <button
                 type="button"
                 onClick={handleAboutMe}
-                className="px-8 py-3 sm:py-3.5 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-primary/10 transition-all duration-300 transform hover:-translate-y-0.5 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-card/60 backdrop-blur-md border border-border text-foreground font-semibold text-sm tracking-wide rounded-xl hover:border-primary/60 hover:text-primary transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
               >
-                ABOUT ME
+                {t.aboutMe}
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Minimal Scroll Indicator */}
       <div
-        className={`absolute bottom-8 left-1/2 transform -translate-x-1/2 transition-opacity duration-300 ${
-          scrolled ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        className={`hidden sm:flex flex-col items-center gap-2 absolute bottom-7 left-1/2 -translate-x-1/2 transition-opacity duration-300 ${
+          scrolled ? 'opacity-0 pointer-events-none' : 'opacity-70'
         }`}
       >
-        <div className="animate-bounce text-primary">
-          <svg className="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
+        <div className="w-5 h-8 rounded-full border border-primary/40 flex items-start justify-center p-1">
+          <ArrowDown className="w-3 h-3 text-primary animate-bounce" />
         </div>
       </div>
     </section>
